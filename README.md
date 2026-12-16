@@ -17,7 +17,7 @@
 
 ## What is WannaFlix VPN?
 
-**WannaFlix VPN** is a multi-platform VPN client. Sign in with your WannaFlix access token, download the server list, and connect through the app on Android, Windows, and macOS.
+**WannaFlix VPN** is a multi-platform VPN client. Sign in with your WannaFlix access token, download the server list, and connect through the app on Android, Windows, macOS, and Linux.
 
 This repository does **not** contain application source code. It exists so we can publish **public beta installers** and collect feedback from customers who want to try new builds early.
 
@@ -38,18 +38,49 @@ Original FlClash copyright notices are retained. The FlClash authors do **not** 
 3. Install or replace your current WannaFlix build with the beta package.
 4. Sign in with your usual WannaFlix access token.
 
-Typical artifacts (names vary by version):
+Pick the file that matches your device. The `*` stands for the version number, for example `1.2.0`:
 
-| Platform | What to download |
-| --- | --- |
-| **Android** | `WannaFlix-*-android-arm64-v8a.apk` (most phones) |
-| **Windows (x64)** | `WannaFlix-*-windows-amd64-setup.exe` |
-| **Windows (ARM64)** | `WannaFlix-*-windows-arm64-setup.exe` |
-| **macOS (Apple Silicon)** | `WannaFlix-*-macos-arm64.dmg` |
+| Platform | Device | What to download |
+| --- | --- | --- |
+| **Android** | Most phones and tablets (ARM64) | `WannaFlix-*-android-arm64-v8a.apk` |
+| | Older 32-bit devices | `WannaFlix-*-android-armeabi-v7a.apk` |
+| | Intel/AMD devices and emulators | `WannaFlix-*-android-x86_64.apk` |
+| **Windows** | Most PCs (Intel/AMD, x64) | `WannaFlix-*-windows-amd64-setup.exe` |
+| | ARM PCs, such as Snapdragon laptops | `WannaFlix-*-windows-arm64-setup.exe` |
+| | Portable, no installation (x64 or ARM64) | `WannaFlix-*-windows-amd64.zip` or `WannaFlix-*-windows-arm64.zip` |
+| **macOS** | Apple Silicon (M1 and newer) | `WannaFlix-*-macos-arm64.dmg` |
+| | Intel Macs | `WannaFlix-*-macos-amd64.dmg` |
+| **Linux** | Debian and Ubuntu (Intel/AMD, x64) | `WannaFlix-*-linux-amd64.deb` |
+| | Debian and Ubuntu (ARM64) | `WannaFlix-*-linux-arm64.deb` |
+| | Other distributions (ARM64 only) | `WannaFlix-*-linux-arm64.AppImage` |
+| **OpenWrt routers** | | See [WannaFlix for OpenWrt](https://github.com/mrcrispychris/WannaFlix-OpenWrt) |
 
-Always prefer the file that matches your device architecture. When in doubt on Android phones, use **arm64-v8a**.
+When in doubt on Android phones, use **arm64-v8a**. On Windows, use **amd64-setup.exe** unless you know your PC has an ARM processor.
 
-> **Note:** Beta builds may be unsigned or signed differently from production. On Android you may need to allow installs from unknown sources. On Windows or macOS you may need to approve a security prompt the first time you open the app.
+### Installing on Linux
+
+Open a terminal in the folder with the downloaded file.
+
+Debian and Ubuntu:
+
+```sh
+sudo apt install ./WannaFlix-*.deb
+```
+
+AppImage:
+
+```sh
+chmod +x WannaFlix-*.AppImage
+./WannaFlix-*.AppImage
+```
+
+### Security prompts
+
+- **Android:** allow installs from your browser or file manager if asked. Google Play Protect may warn because the app isn't from the Play Store.
+- **Windows:** SmartScreen may show a warning the first time. Choose **More info > Run anyway**.
+- **macOS:** builds are signed and notarized by Apple.
+
+To check a download, compare it with `SHA256SUMS` on the release page. That file and the Linux packages also have `.asc` signatures.
 
 ---
 
@@ -59,8 +90,8 @@ Thank you for helping improve WannaFlix. Useful feedback is specific, reproducib
 
 ### Before you start
 
-- Note the **exact release tag** or file name you installed (for example `WannaFlix-0.1.02-…`).
-- Write down your **OS version** (Android / Windows / macOS) and device type.
+- Note the **exact release tag** or file name you installed (for example `WannaFlix-1.2.0-…`).
+- Write down your **OS version** (Android / Windows / macOS / Linux distribution) and device type.
 - If possible, test on a device you can reset or where a broken VPN setup will not block critical work.
 
 ### What to try
@@ -76,7 +107,7 @@ Thank you for helping improve WannaFlix. Useful feedback is specific, reproducib
 Please report problems in this repository’s **Issues** tab (or the channel your WannaFlix contact specified), and include:
 
 1. **Build** — release tag or exact installer / APK file name  
-2. **Device** — OS, version, and architecture (e.g. Windows 11 ARM64, Android 14 arm64)  
+2. **Device** — OS, version, and architecture (e.g. Windows 11 ARM64, Android 14 arm64, Ubuntu 24.04 x64)  
 3. **Steps** — what you did, in order  
 4. **Expected vs actual** — what should have happened, what happened instead  
 5. **Screenshots or short screen recordings** when the UI is involved  
@@ -88,6 +119,7 @@ Please report problems in this repository’s **Issues** tab (or the channel you
 - `Windows ARM64: app crashes when enabling TUN after sleep`
 - `Android: sign-in accepts token but server list stays empty`
 - `macOS: DMG opens but app is blocked on first launch`
+- `Linux (Ubuntu 24.04): no internet after disconnecting`
 
 Avoid vague titles like “doesn’t work” or “bug”.
 
@@ -99,7 +131,7 @@ If something worked in an earlier beta and failed after updating:
 - Say whether a clean install vs upgrade made a difference
 - Mention any setting you changed between builds
 
-Positive notes are welcome too: “connects faster on Wi‑Fi than 0.1.01” helps as much as a crash report.
+Positive notes are welcome too: “connects faster on Wi‑Fi than 1.1.09” helps as much as a crash report.
 
 ### Logs and privacy
 
