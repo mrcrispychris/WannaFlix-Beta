@@ -29,6 +29,8 @@ Original FlClash copyright notices are retained. The FlClash authors do **not** 
 
 ---
 
+> **Using an OpenWrt router?** Get [WannaFlix for OpenWrt](https://github.com/mrcrispychris/WannaFlix-OpenWrt) instead. It covers every device on your network.
+
 ## Getting a beta build
 
 1. Open the **Releases** page on this GitHub repository.
